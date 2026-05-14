@@ -2,40 +2,26 @@
 # My first repository on GitHub
 # Age Verification Program
 
-This is a simple Python program that asks the user for:
+name = input("Please enter your name:\n")
+print(f"Thanks {name}")
 
-- Name
-- Age
-- Nationality
+# age section 
+while True:
+    try:
+        age = int(input("Please enter your age:\n"))
+        if age < 18:
+            print("Under 18 cannot continue. Exiting the program.")
+            exit()  # stop de program 
+        break  # If age >= 18, the loop ends.
+    except ValueError:
+        print("It's not correct, please enter a number.")
 
-## Features
+# nationality section 
+while True:
+    nationality = input("Please enter your nationality:\n")
+    if nationality.isalpha():
+        break
+    else:
+        print("Enter text only.")
 
-- Validates age input
-- Prevents users under 18 from continuing
-- Handles invalid number input using `try` and `except`
-- Checks that nationality contains only letters
-
-## How It Works
-
-1. User enters their name
-2. Program asks for age
-3. If age is under 18:
-   - Program displays a warning message
-   - Program exits
-4. If age is valid:
-   - Program asks for nationality
-5. Final user information is displayed
-
-## Example
-
-```python
-Please enter your name:
-Ali
-
-Please enter your age:
-22
-
-Please enter your nationality:
-Iranian
-
-You are Ali, you are 22 years old, and from Iranian.
+print(f"You are {name}, you are {age} years old, and from {nationality}.")
